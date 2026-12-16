@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Africa B2B KPI Dashboard – Ghana</title>
+<meta name="claude:search" content="Interactive KPI dashboard for DStv Africa B2B in Ghana, December 2026, built with Bootstrap and Chart.js. Compares monthly and year-to-date targets with actuals, variance and achievement %, with prior month and prior year. Has charts for achievement, target vs actual, portfolio trend, daily movements, a portfolio waterfall and product mix. Targets can be edited and CSV data uploaded.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container-fluid px-3 py-2" style="max-width:1500px">
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+<div class="brand"><span class="logo-wrap"><img src="assets/logo.png" alt="MultiChoice, Enriching Lives"></span><div><div>AFRICA B2B KPI REPORT</div><div class="mut fw-normal" style="font-size:11px;letter-spacing:0" id="sub"></div></div></div>
+<div class="d-flex flex-wrap gap-2 align-items-center">
+<select id="fm" class="form-select form-select-sm w-auto" aria-label="Month"></select><select id="fc" class="form-select form-select-sm w-auto" aria-label="Country"></select><select id="fk" class="form-select form-select-sm w-auto" aria-label="Cluster"></select>
+<label class="btn btn-outline-secondary btn-sm mb-0">Upload CSV<input id="up" type="file" accept=".csv,.tsv,.txt" hidden></label>
+<button id="rs" class="btn btn-outline-secondary btn-sm">Reload data</button></div></div>
+<div id="msg" class="mut mb-2" style="font-size:11px" role="status"></div>
+
+<div class="row g-2 mb-2" id="cards"></div>
+
+<div class="row g-2 mb-2">
+<div class="col-lg-3"><div class="pn"><div class="pt">Portfolio bridge</div><div class="ch"><canvas id="cE"></canvas></div></div></div>
+<div class="col-lg-6"><div class="pn"><div class="pt">Daily portfolio and disconnects<small><select id="fr" class="form-select form-select-sm d-inline w-auto py-0"></select> to <select id="to" class="form-select form-select-sm d-inline w-auto py-0"></select></small></div><div class="ch"><canvas id="cC"></canvas></div></div></div>
+<div class="col-lg-3"><div class="pn"><div class="pt">Mix by product</div><div class="ch sm"><canvas id="cF"></canvas></div><div id="mixT" class="mt-1"></div></div></div>
+</div>
+
+<div class="row g-2 mb-2">
+<div class="col-md-6 col-xl-3"><div class="pn"><div class="pt">Achievement vs target</div><div class="ch"><canvas id="cA"></canvas></div></div></div>
+<div class="col-md-6 col-xl-3"><div class="pn"><div class="pt">Target vs actual<select id="mx" class="form-select form-select-sm w-auto py-0"></select></div><div class="ch"><canvas id="cB"></canvas></div></div></div>
+<div class="col-md-6 col-xl-3"><div class="pn"><div class="pt">Movements to date</div><div class="ch"><canvas id="cD"></canvas></div></div></div>
+<div class="col-md-6 col-xl-3"><div class="pn"><div class="pt">Insights and alerts</div><div id="ins"></div></div></div>
+</div>
+
+<div class="pn"><div class="pt">KPI scorecard</div>
+<div class="table-responsive"><table class="table table-sm align-middle mb-0" id="t"></table></div>
+<div class="mut mt-2" style="font-size:11px">Achievement = actual ÷ target. Lower is better for churn.</div></div>
+</div>
+<script src="vendor/chart.umd.js"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+Month,Country,Cluster,Metric,MTDTarget,MTDActual,YTDTarget,YTDActual,PriorMonth,PriorYear
+2026-12,Ghana,English,Sales,440,183,6700,5171,531,
+2026-12,Ghana,English,Inactive Renewals,215,36,3047,4696,1114,
+2026-12,Ghana,English,Churn,556,2228,8647,11703,1716,
+2026-12,Ghana,English,Active Portfolio EoM,19465,16529,19465,16529,18538,
+2026-12,Ghana,English,Monthly Growth,99,-2009,-3,-1836,-71,
+2026-12,Ghana,English,Total Subscription Revenue,435056,337077,4974827,4340374,,
